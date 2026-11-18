@@ -1,7 +1,7 @@
-Absorbed from indic2unicode (Try/indic2unicode/indic2unicode), commit ff7232f
-("Fixing Mangal for the Maharashtra legislature's Word and Distiller exports
-(marathi)", REQUIREMENTS D-22), via git archive. First absorbed at 2cf31cf,
-then da8994c (D-21).
+Absorbed from indic2unicode (Try/indic2unicode/indic2unicode), commit 62e698e
+("Fixing FourCMRAbhishek for the Maharashtra legislature's reports and the
+gazette (marathi)"). First absorbed at 2cf31cf, then da8994c (D-21) and
+ff7232f (D-22).
 
 Copied: fontconv.py __init__.py fonts/ langs/ LICENSE COPYING README BUGS,
 tools/fix_tounicode.py -> fix_tounicode.py.

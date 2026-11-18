@@ -2142,6 +2142,83 @@ SAKAL_MARATHI.update({\
     467: 'दृ',                                                      \
 })
 
+# FourCMRAbhishek, the font of the Mumbai Suburban supplement of the gazette
+# and of the Maharashtra legislature's session reports. Every subset of it in
+# both keeps the 704 glyph numbering of the font and nothing else - no cmap, no
+# post names, no GSUB - so the font says nothing about its glyphs and this
+# table is the whole of the repair.
+#
+# Its map is broken the way NATS's is: it hands each glyph the characters of
+# the cluster that glyph was first drawn in, once per font. So glyph 176, the
+# matra_i, reads 'वि' in a document whose first matra_i was drawn in वि, and
+# glyph 166, va, is handed nothing there because वि was already spent and
+# extracts as U+00A6, its own glyph id - विधानसभा comes out as वि¦धानसभा; dha
+# reads 'धा', gha 'घे', and so on, differently in every document. The map of
+# the gazette's Word export is broken the same way, which is what the
+# deduplicating pass of fonts/marathi/abhishek.py was written against, and it
+# loses the letters the map left out.
+#
+# The table was read off the maps of the 175 subsets of 44 session reports
+# (each glyph's most common reading, less the reph and the signs its
+# neighbours lent it) and then checked glyph by glyph against the page image;
+# the i-matras, the rephs and the signs that carry a reph or an anusvar were
+# read off the page alone. It is in the order the glyphs are drawn: matra_i
+# in front of its consonant, the reph behind its syllable, and a sign that
+# carries both as one string ('ेर्'), the way MANGAL writes them. With it
+# 95.5% of the words of a 65 page report match the OCR of its page images
+# word for word, against 64% without; what is left is word boundaries and
+# the typing of the source. The text of a repaired pdf goes through
+# fonts/glyphs/abhishek_glyphs.py
+FOURCMR_ABHISHEK_GLYPH_COUNT = 704
+FOURCMR_ABHISHEK = { \
+    # glyph 0 draws nothing, and the map gives it whatever latin letter the
+    # walk had in hand - Ö, Ý, † - so it is handed the replacement character,
+    # which fonts/glyphs/abhishek_glyphs.py drops \
+    0: '\ufffd', \
+    107: 'ॅ', 109: '“', 110: '”', 114: 'ँ', 115: 'ं', 116: 'ः', 118: 'अ', \
+    119: 'आ', 120: 'इ', 121: 'ई', 122: 'उ', 123: 'ऊ', 124: 'ऋ', 126: 'ऍ', \
+    128: 'ए', 129: 'ऐ', 130: 'ऑ', 132: 'ओ', 133: 'औ', 134: 'क', 135: 'ख', \
+    136: 'ग', 137: 'घ', 138: 'ङ', 139: 'च', 140: 'छ', 141: 'ज', 142: 'झ', \
+    143: 'ञ', 144: 'ट', 145: 'ठ', 146: 'ड', 147: 'ढ', 148: 'ण', 149: 'त', \
+    150: 'थ', 151: 'द', 152: 'ध', 153: 'न', 154: 'ऩ', 155: 'प', 156: 'फ', \
+    157: 'ब', 158: 'भ', 159: 'म', 160: 'य', 161: 'र', 162: 'ऱ', 163: 'ल', \
+    164: 'ळ', 166: 'व', 167: 'श', 168: 'ष', 169: 'स', 170: 'ह', 173: '़', \
+    175: 'ा', 176: 'ि', 177: 'ी', 178: 'ु', 179: 'ू', 180: 'ृ', 181: 'ॄ', \
+    182: 'ॅ', 183: 'ॆ', 184: 'े', 185: 'ै', 186: 'ॉ', 187: 'ॊ', 188: 'ो', \
+    189: 'ौ', 190: '्', 204: 'ज़', 205: 'ड़', 207: 'फ़', 208: 'य़', \
+    211: 'ॢ', 213: '।', 215: '०', 216: '१', 217: '२', 219: '४', 220: '५', \
+    221: '६', 222: '७', 223: '८', 224: '९', 226: 'ॱ', 227: 'ॲ', 228: '३', \
+    242: 'क्', 243: 'ख्', 244: 'ग्', 245: 'घ्', 246: 'ङ्', 247: 'च्', \
+    249: 'ज्', 250: 'झ्', 252: 'ट्', 253: 'ठ', 256: 'ण्', 257: 'त्', \
+    258: 'थ्', 259: 'द्', 260: 'ध्', 261: 'न्', 262: 'प्', 263: 'फ्', \
+    264: 'ब्', 265: 'भ्', 266: 'म्', 267: 'य्', 269: 'ल्', 270: 'ळ्', \
+    271: 'व्', 272: 'श्', 273: 'ष्', 274: 'स्', 277: 'क्', 278: 'ख्', \
+    279: 'ग्', 280: 'घ्', 282: 'च्', 284: 'ज्', 287: 'ट्', 288: 'ठ्', \
+    289: 'ड्', 290: 'ढ्', 291: 'ण्', 292: 'त्', 293: 'थ्', 294: 'द्', \
+    296: 'न्', 297: 'प्', 299: 'ब्', 301: 'म्', 302: 'य्', 304: 'ल्', \
+    306: 'व्', 307: 'श्', 308: 'ष्', 309: 'स्', 311: 'ऱ्', 312: 'क्र', \
+    313: 'ख्र', 314: 'ग्र', 315: 'घ्र', 319: 'ज्र', 322: 'ट्र', \
+    324: 'ड्र', 327: 'त्र', 328: 'थ्र', 329: 'द्र', 330: 'ध्र', \
+    332: 'प्र', 333: 'फ्र', 334: 'ब्र', 335: 'भ्र', 336: 'म्र', \
+    341: 'व्र', 342: 'श्र', 344: 'स्र', 345: 'ह्र', 346: 'त्त्', \
+    349: 'ग्र्', 356: 'त्र्', 368: 'श्र्', 383: 'र', 427: 'त्त', \
+    446: 'ट्ट', 447: 'ट्ठ', 448: 'ट्य', 449: 'ठ्ठ', 450: 'ठ्य', \
+    452: 'ड्ड', 453: 'ड्', 454: 'ड्य', 456: 'ढ्य', 459: 'द्द', 460: 'द्ध', \
+    463: 'द्म', 464: 'द्य', 465: 'द्व', 479: 'ह्म', 481: 'ह्य', \
+    502: 'द्द', 522: 'ट्ट', 526: 'ड्ड', 531: 'द्द', 543: 'रु', 544: 'रू', \
+    545: 'हृ', 548: 'क्ष्', 549: 'ज्ञ्', 550: 'क्ष', 551: 'ज्ञ', 552: '₹', \
+    553: '्र', 555: 'ि', 556: 'ि', 558: 'ीं', 559: 'ीर्', 560: 'ींर्', \
+    561: 'ु', 562: 'ु', 563: 'ू', 564: 'ू', 565: 'ृ', 567: 'ॄ', 569: 'ॅ', \
+    570: 'ॅ', 571: 'ँ', 572: 'ँ', 573: 'ं', 574: 'ं', 577: 'े', 578: 'े', \
+    579: 'ै', 580: 'ै', 593: 'र्', 594: 'र्', 595: 'र्', 597: 'ंर्', \
+    598: 'ंर्', 599: 'ंर्', 600: 'ॅं', 602: 'ॅं', 606: 'ें', 607: 'ें', \
+    608: 'ें', 609: 'ैं', 611: 'ं', 616: 'ेर्', 617: 'ेर्', 618: 'ेर्', \
+    619: 'ैर्', 626: 'ेंर्', 635: 'ों', 636: 'ौं', 639: 'ोर्', 640: 'व', \
+    654: 'ड्स', 666: 'ई', 669: 'ऐ', 672: 'ओ', 673: 'औ', 678: 'ट्स', \
+    679: 'ट्स', 680: 'त्र', 682: '»', 688: 'Á', 691: 'द्र्य', \
+    692: 'द्द्य', 694: 'ट्ट्य', 696: 'ठ्ठ्य', 698: 'ड्ड्य', 701: 'ट्', \
+}
+
 class GlyphNumberings(dict):
     '''the hand tables of a font that this corpus carries in more than one
        numbering and has a table for more than one of them, keyed by the
@@ -2605,7 +2682,11 @@ BROKEN_FONTS = {'Arial Unicode MS'  : ARIAL_UNICODE_MS,   \
                 'DVOTYogeshMR'             : DVOT_SUREKH, \
                 # the fourth marathi of the same gazette, on the same glyph
                 # order as the two above - see SAKAL_MARATHI \
-                'SakalMarathi'             : SAKAL_MARATHI}
+                'SakalMarathi'             : SAKAL_MARATHI, \
+                # the marathi of the Mumbai Suburban supplement and of the
+                # legislature's session reports. font_lookup_key folds the
+                # bold face into this key - see FOURCMR_ABHISHEK \
+                'FourCMRAbhishek'          : FOURCMR_ABHISHEK}
 
 # the glyphs to repair by what they draw rather than by their glyph id, for a
 # font whose subsets are renumbered - see MANGAL_OUTLINES above
@@ -2659,7 +2740,8 @@ BROKEN_FONT_GLYPH_COUNTS = {'NudiUni01e'      : NUDI_UNI_GLYPH_COUNT,  \
                             'NudiUni02e'      : NUDI_UNI_GLYPH_COUNT,  \
                             'NudiUniAnanth05e': NUDI_UNI_GLYPH_COUNT, \
                             'SakalMarathi'    : SAKAL_MARATHI_GLYPH_COUNT, \
-                            'Kokila'          : KOKILA_GLYPH_COUNT}
+                            'Kokila'          : KOKILA_GLYPH_COUNT, \
+                            'FourCMRAbhishek' : FOURCMR_ABHISHEK_GLYPH_COUNT}
 
 # the font whose glyph ids a type3 font of a distilled gazette names its
 # glyphs after, see fix_type3_fonts below
@@ -2726,7 +2808,8 @@ FONT_CONVERTERS = {'Arial Unicode MS'  : 'arialuni_glyphs',   \
                    # the glyphs it cannot name a private use character
                    # rather than nothing, and fonts/marathi/sakal.py reads
                    # those and the characters of a repaired pdf alike \
-                   'SakalMarathi'             : 'sakal'}
+                   'SakalMarathi'             : 'sakal', \
+                   'FourCMRAbhishek'          : 'abhishek_glyphs'}
 
 # the styles of a family, which a pdf carries as fonts of their own named
 # "Nirmala UI,Bold" or "NirmalaUI-Bold"

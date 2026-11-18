@@ -163,3 +163,15 @@ def test_font_map_applies_to_named_fonts_only():
 def test_unknown_forced_converter_is_an_error():
     with pytest.raises(ValueError):
         ConverterResolver(FontConv().converters, force="nosuchfont")
+
+
+@pytest.mark.parametrize("name", ["FourCMRAbhishek", "FourCMRAbhishek-Bold", "ABCDEE+FourCMRAbhishek"])
+def test_abhishek_repaired_reads_glyphs(resolver, name):
+    # fix_tounicode's FOURCMR_ABHISHEK table, then the reordering pass
+    base = strip_subset(name)
+    assert r(resolver, name, {base: base}) == ("abhishek_glyphs", RULE_REPAIRED)
+
+
+def test_abhishek_left_by_repair_reads_by_name(resolver):
+    # a subset outside the table's numbering: its map is still the broken one
+    assert r(resolver, "FourCMRAbhishek", {"Other": "Other"}) == ("FourCMRAbhishek", RULE_NAME)

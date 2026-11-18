@@ -176,6 +176,14 @@ class ArialUniGlyphs(BaseFont):
         for scriptobj in self.scriptobjs.values():
             scriptobj.log_error_summary()
 
+    def extra_glyphs(self):
+        '''the rules a font that reads like this one adds to the lexer, as
+           token name -> the strings of its glyphs. The token has to be one
+           of a language of self.langobjs, which says what it is written
+           as. None here - see fonts/glyphs/abhishek_glyphs.py for a font
+           that has some'''
+        return {}
+
     def get_lexer(self):
         tokens = []
         for obj in self.langobjs:
@@ -412,6 +420,11 @@ class ArialUniGlyphs(BaseFont):
             rules['t_LATIN_' + char] = pat(char)
         for char in string.ascii_lowercase:
             rules['t_LATIN_SMALL_' + char.upper()] = pat(char)
+
+        # the glyphs of a font of this family that the rules above have no
+        # token for, see extra_glyphs()
+        for tokenName, glyphs in self.extra_glyphs().items():
+            rules['t_' + tokenName] = pat(*glyphs)
 
         # only the tokens that the font has a glyph for
         rules['tokens'] = [tokenName for tokenName in tokens \

@@ -20,6 +20,10 @@ name or None. The rules, in order:
    already right. FontConv's bare `Nirmala UI` / `Arial Unicode MS` keys name
    lossy converters for "a pdf that nothing has repaired", and applied to
    sound text they turn पश्चिम into प्चकम (a Word export with ActualText).
+   FourCMRAbhishek is the exception to the exception (UNSOUND_WHEN_LEFT): no
+   producer of it writes a sound map, so a subset the repair left alone - one
+   not in the 704 glyph numbering of its table - still goes to its name
+   converter, `abhishek`, as it did before the font had a table.
 4. None: the text is passed through unchanged.
 
 Before these, a legacy 8-bit font (convert/legacy.py) gets no converter and
@@ -64,6 +68,11 @@ def strip_subset(fontname: str) -> str:
 
 def is_glyphs_converter(name: str) -> bool:
     return name.endswith("_glyphs")
+
+
+# fonts whose map is broken in every pdf that carries them, so that one the
+# repair left alone is read by its name converter rather than taken as sound
+UNSOUND_WHEN_LEFT = {font_lookup_key("FourCMRAbhishek")}
 
 
 @dataclass(frozen=True)
@@ -133,7 +142,8 @@ class ConverterResolver:
             return Resolution(conv, RULE_READS_UNREPAIRED, name)
 
         # 3. the FontConv registry by name, unless the repair vouched for the map
-        if repaired is not None and get_glyph_fixes(name) is not None:
+        if repaired is not None and get_glyph_fixes(name) is not None \
+                and key not in UNSOUND_WHEN_LEFT:
             return Resolution(None, RULE_NONE, SOUND_MAP)
         for candidate in (fontname, name):
             if candidate in self.names and not is_glyphs_converter(candidate):

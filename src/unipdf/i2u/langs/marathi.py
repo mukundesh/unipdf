@@ -192,3 +192,33 @@ class DVOTSurekh(BaseLang):
             # that letter and the anusvar stays on it
             'BINDURI'        : ['ADHA_RA', 'BINDU'], \
         }
+
+
+class AbhishekGlyphs(BaseLang):
+    '''What FourCMRAbhishek asks for once its map has been repaired. See
+       fonts/glyphs/abhishek_glyphs.py'''
+
+    # the consonants a half form with a rakar is drawn of
+    RAKAR_CONSONANTS = ['KA', 'KHA', 'GA', 'GHA', 'CA', 'CHA', 'JA', 'JHA', \
+                        'TTA', 'TTHA', 'DDA', 'DDHA', 'NNA', 'TA', 'THA',  \
+                        'DA', 'DHA', 'NA', 'PA', 'PHA', 'BA', 'BHA', 'MA', \
+                        'YA', 'LA', 'VA', 'SHA', 'SSA', 'SA', 'HA']
+
+    def __init__(self):
+        BaseLang.__init__(self)
+        uMap   = DevanagariUnicode().tokendict
+        halant = uMap['HALANT']
+
+        self.tokendict = {\
+            # what the glyphs the repair has no reading for are written
+            # with: the replacement character, the o with a tilde the bold
+            # face's blank glyph is given, and the NUL of a glyph 0. None of
+            # them stands for anything on the page \
+            'SPACER' : '', \
+        }
+
+        # the half forms of a conjunct with a rakar, the त्र् of मंत्र्यांनी
+        # and the द्र् of दारिद्र्य: the consonant, the rakar and a virama
+        for name in self.RAKAR_CONSONANTS:
+            self.tokendict['ADHA_' + name + '_RAKAR'] = \
+                uMap[name] + halant + uMap['RA'] + halant

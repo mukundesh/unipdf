@@ -4,7 +4,8 @@ from unipdf.i2u.fonts.glyphs import arialuni_glyphs, nirmalaui_glyphs, \
                                        mangal_glyphs, nudiuni_glyphs, \
                                        tauelango_glyphs, ilasundaram_glyphs, \
                                        marutham_glyphs, meera_glyphs, \
-                                       freeserif_glyphs, nats_glyphs
+                                       freeserif_glyphs, nats_glyphs, \
+                                       abhishek_glyphs
 from unipdf.i2u.fonts.kannada import tunga, nudi, aklite
 from unipdf.i2u.fonts.tamil import tamelango, vanavil, tommy, tmchanakya
 from unipdf.i2u.fonts.gujarati import krishna, krishnauni, mani
@@ -25,6 +26,7 @@ class FontConv:
         nirmalaObj  = nirmalaui.NirmalaUI()
         nirglyphObj = nirmalaui_glyphs.NirmalaUIGlyphs()
         mangalObj   = mangal_glyphs.MangalGlyphs()
+        abhglyphObj = abhishek_glyphs.AbhishekGlyphs()
         tungaObj    = tunga.Tunga()
         nudiObj     = nudi.Nudi()
         nudikObj    = nudi.NudiKannadaDigits()
@@ -75,6 +77,10 @@ class FontConv:
             # get_repaired_font_res() alone, which names only the fonts that
             # were actually repaired in this document
             'mangal_glyphs': mangalObj,
+            # no bare 'FourCMRAbhishek' key either, for the same reason: that
+            # name reads the unrepaired text with fonts/marathi/abhishek.py,
+            # and this one only reorders the text of a repaired pdf
+            'abhishek_glyphs': abhglyphObj,
             'tunga': tungaObj, 'Tunga': tungaObj, 'Tunga-Bold': tungaObj,
             # the weights of Nudi differ only in what the digit keys draw,
             # the roman ones the latin digits and the kannada ones the
@@ -432,7 +438,8 @@ class FontConv:
 
         self.uniqfonts = ['aryan2', 'surekh', 'chanakya', 'arialuni', \
                           'arialuni_glyphs', 'nirmalaui', 'nirmalaui_glyphs', \
-                          'mangal_glyphs', 'tunga', 'nudi', \
+                          'mangal_glyphs', 'abhishek_glyphs', 'tunga', \
+                          'nudi', \
                           'nudi_kannada_digits', 'aklite', \
                           'nudiuni_glyphs', 'tamelango', 'reginet', \
                           'tauelango_glyphs', 'ilasundaram_glyphs', \
