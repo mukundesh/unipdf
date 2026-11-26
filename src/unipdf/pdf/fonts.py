@@ -21,6 +21,8 @@ from dataclasses import dataclass, field
 
 import pymupdf
 
+from unipdf.i2u.fix_tounicode import page_fonts
+
 logger = logging.getLogger(__name__)
 
 SUBSET_RE = re.compile(r"^[A-Z]{6}\+")
@@ -175,8 +177,8 @@ def read_programs(doc: pymupdf.Document, pages) -> dict[str, list[FontProgram]]:
     """name a span reports (BaseFont without subset prefix) -> its programs"""
     seen: dict[int, FontProgram] = {}
     by_name: dict[str, list[FontProgram]] = {}
-    for pno in pages:
-        for font in doc[pno].get_fonts(full=True):
+    for _pno, fonts in page_fonts(doc, pages):
+        for font in fonts:
             if font[0] in seen or font[0] <= 0:
                 continue
             prog = seen[font[0]] = read_program(doc, font)

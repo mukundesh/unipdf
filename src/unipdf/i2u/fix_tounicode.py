@@ -2828,6 +2828,42 @@ def font_lookup_key(fontname):
     key = re.sub(r'[\s\-_,]+', '', fontname.split(',')[0]).lower()
     return STYLE_SUFFIX_RE.sub('', key) or key
 
+def resources_key(doc, xref):
+    '''the /Resources a page reads, as the xref of the dictionary, or as the
+       page tree node that carries it inline, looked up through the parents
+       as the page inherits it. None if it is not found'''
+    for depth in range(32):
+        kind, value = doc.xref_get_key(xref, 'Resources')
+        if kind == 'xref':
+            return int(value.split()[0])
+        if kind == 'dict':
+            return ('node', xref)
+        kind, value = doc.xref_get_key(xref, 'Parent')
+        if kind != 'xref':
+            return None
+        xref = int(value.split()[0])
+    return None
+
+def page_fonts(doc, pages = None):
+    '''yields every page of pages, all of them if None, with its fonts as
+       page.get_fonts(full = True) lists them. The fonts of a page are read
+       from its /Resources alone, and some producers give every page one
+       /Resources that names thousands of fonts through its xobjects, so the
+       fonts are listed once for each /Resources: listing them for every page
+       took a minute over a document of 700 pages. The lists are shared
+       between pages, and are not to be changed'''
+    if pages is None:
+        pages = range(doc.page_count)
+    cache = {}
+    for pagenum in pages:
+        key = resources_key(doc, doc.page_xref(pagenum))
+        if key is None:
+            yield pagenum, doc[pagenum].get_fonts(full = True)
+            continue
+        if key not in cache:
+            cache[key] = doc[pagenum].get_fonts(full = True)
+        yield pagenum, cache[key]
+
 BROKEN_FONTS_BY_KEY    = {font_lookup_key(name): fixes \
                           for name, fixes in BROKEN_FONTS.items()}
 BROKEN_OUTLINES_BY_KEY = {font_lookup_key(name): fixes \
@@ -4130,8 +4166,8 @@ class ToUnicodeFixer:
            the names of the fonts they belong to in self.fixed_fonts'''
         fonts  = {}
         type3s = []
-        for pagenum in range(doc.page_count):
-            for font in doc[pagenum].get_fonts(full = True):
+        for pagenum, pagefonts in page_fonts(doc):
+            for font in pagefonts:
                 xref, ext, ftype, fontname, refname, encoding = font[:6]
                 fonts[xref] = (fontname, encoding)
                 if ftype == 'Type3' and xref not in type3s:

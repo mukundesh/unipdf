@@ -299,6 +299,21 @@ FourCMRAbhishek converter on InDesign exports (4-9%), an unrepaired
 DVOT-Surekh (two documents the pipeline skips), a Mangal-Bold with
 private-use codes (37 documents, 10%).
 
+**v0.2.3 — FourCMRAbhishek by glyph id (bfd1914, indic2unicode 62e698e);
+fonts listed once per /Resources (indic2unicode 77500e6).** The repair listed every
+page's fonts on every call, whatever pages were asked for; an Online2PDF
+file of 705 pages gives every page one /Resources that PyMuPDF expands to
+3,538 fonts, so a one-page read took 70 s. indic2unicode's `page_fonts`
+lists them once for each /Resources (a page's fonts are read from it alone)
+and both the repair and `read_programs` use it. The repair still reads the
+whole document, so a page reads the same whatever pages are asked for.
+That file now reads one page in 0.7 s and all 705 in 41 s. Checked against
+ff7232f: the same font list on all 92,057 pages of 3,514 PDFs (the test
+corpus, sample_pdfs, mahagri, mahmls); the same repaired PDF, byte for byte,
+for 3,517 of them; the same JSON for a sample of 249. Rechecked on 62e698e
+(FourCMRAbhishek): the same repaired PDF for 1,957 PDFs (mahmls-govdoc,
+mahagri-govdoc, mahmls2, indicGovBench, 1,500 of mahgetNewGRs).
+
 
 1. `unipdf words` (TSV/JSON), `glyphs`, `json`, `fonts` (UP-CLI-1);
    stderr summary of missing conversions (UP-CLI-2); exit codes.
@@ -362,6 +377,7 @@ it.
 | `test_legacy.py` | D-19 | after M5 |
 | `test_actual_text.py` | D-20 | after M5 |
 | `test_api.py` | non-PDF input, rotated pages, `--no-glyphs` | v0.2.1 |
+| `test_page_fonts.py` | fonts listed once per /Resources | after v0.2.2 |
 
 ## 5. Order and parallelism
 

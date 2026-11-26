@@ -25,13 +25,13 @@ Pin a release tag:
 
 ```toml
 # pyproject.toml
-dependencies = ["unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.2"]
+dependencies = ["unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.3"]
 ```
 
 ```sh
-uv add "unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.2"
+uv add "unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.3"
 # or
-pip install "unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.2"
+pip install "unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.3"
 ```
 
 Python 3.12 or later. unipdf pins PyMuPDF to exactly 1.28.2: how glyphs and
@@ -338,6 +338,10 @@ About 0.8 seconds of CPU per document over the 1,551 PDFs of the mahagri
 collection (1 to 329 pages, 4 at the median); a 15-page order takes about
 1 second. Building indic2unicode's converters, once per document, is 0.1 s
 of that. The whole document is held in memory while it is read.
+
+The repair reads the fonts of the whole document whatever `pages` asks for,
+since it learns a font from all its copies, so read a document once and take
+its pages from the result rather than calling once per page.
 
 PyMuPDF is not safe to use from several threads at once: run documents in
 parallel with processes (`ProcessPoolExecutor`, `multiprocessing`), one
