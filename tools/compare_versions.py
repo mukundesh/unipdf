@@ -60,7 +60,7 @@ def read_one(path: str, pages: int) -> dict:
             data = f.read()
         doc = unipdf.open(data, pages=list(range(pages)) if pages else None)
         return {"path": path, "pages": [
-            [[w.text, [round(x, 1) for x in w.bbox]] for w in page.words] for page in doc.pages]}
+            [[w.text, [round(x, 1) for x in w.bbox or ()]] for w in page.words] for page in doc.pages]}
     except Exception as e:  # noqa: BLE001 - an error is a result here
         return {"path": path, "error": f"{type(e).__name__}: {e}"[:300]}
 

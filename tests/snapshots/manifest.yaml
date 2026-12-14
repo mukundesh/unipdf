@@ -1,0 +1,390 @@
+# The snapshot set: what each PDF is, and why it is here. Written by
+# tools/snapshots.py; `fonts` are those with a glyph for each code, with the
+# number of glyphs in the font, which tells one numbering from another.
+pdfs:
+- id: mahcult2026-202611061625198943
+  why: Word 365 writes a code for each use of a glyph; v0.2.3 read the page as garbage (Dec 14, 2026)
+  added: '2026-12-14'
+  producer: Microsoft® Word for Microsoft 365
+  fonts:
+  - SakalMarathi 713
+  - TimesNewRomanPSMT 4731
+  pages: 2
+  sha256: 85b0443a307af43b03c6d7bc14e70d6416a8efdfddbe96472f504cc027e37931
+- id: mahedu2026-202610071222291249
+  why: 'fonts as Word 2019 writes them: SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2019
+  fonts:
+  - SakalMarathi 713
+  pages: 4
+  sha256: 2b61d87c731c25314a7db782e173a95a57a8efc8e843d232e33071e93545573d
+- id: mahenergy2026-202611231758323553
+  why: 'fonts as Word 2013 writes them: SakalMarathi (713 glyphs), SimSun (28905 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Sakal Marathi 713
+  - SimSun 28905
+  pages: 4
+  sha256: be90e1fc3b6d68d7fb1ed874b73baa26f13189c41538437954157346088a93f6
+- id: mahfda2026-202608181306048555
+  why: 'fonts as Word 2010 writes them: Mangal (890 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2010
+  fonts:
+  - Mangal 890
+  - Sakal Marathi 713
+  pages: 2
+  sha256: 37554a8098a4ed2c2e3bb8dcb8a4d15b72b82bc3d4b8c6e27f056a15abc2308b
+- id: mahfda2026-202611261441041155
+  why: 'fonts as Word 2010 writes them: DVOTSurekh (688 glyphs), DVOTSurekh (703 glyphs), DVOTSurekhMR
+    (692 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2010
+  fonts:
+  - DVOT-Surekh 688
+  - DVOT-Surekh 703
+  - DVOT-SurekhMR 692
+  - Sakal Marathi 713
+  pages: 5
+  sha256: 454f7f293e3bfeccc5111a5205a2c57113ef3100ae0caf286946ee857e859513
+- id: mahfin-20051111120815001
+  why: 'fonts as Acrobat writes them: DVBTTSurekh (227 glyphs)'
+  added: '2026-12-14'
+  producer: Acrobat Distiller 5.0.5 (Windows)
+  fonts:
+  - DVB-TTSurekh 227
+  pages: 3
+  sha256: 0493c2ef22c8ef9daa268ffed3b72f814d145683fc74b4ffacdc82205a6ffc77
+- id: mahfin-20051209151211001
+  why: 'fonts as Acrobat writes them: DVBTTDhruv (227 glyphs), DVBTTGanesh (227 glyphs), DVBTTYogesh (227
+    glyphs)'
+  added: '2026-12-14'
+  producer: Acrobat Distiller 5.0.5 (Windows)
+  fonts:
+  - DVB-TTDhruv 227
+  - DVB-TTGanesh 227
+  - DVB-TTYogesh 227
+  pages: 3
+  sha256: 0526b904abda16d78506486499f73f075fea1da186540dee641ea02ae7c0d502
+- id: mahfin-201211084893115282
+  why: 'fonts as Word 2007 writes them: DVOTSurekhMR (692 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Office Word 2007
+  fonts:
+  - DVOT-SurekhMR 692
+  pages: 3
+  sha256: ff94839a2771b96f0c81d2e01e8c36c0d6b5fc566feeaa604d173e071e0dc435
+- id: mahfin-201303221549209005
+  why: 'fonts as Word 2010 writes them: Mangal (885 glyphs), SakalMarathi (4245 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2010
+  fonts:
+  - Mangal 885
+  - Sakal Marathi 4245
+  pages: 7
+  sha256: 08c81799613f917b3d3348f549112b10335dd42daa9a66ae7df09dff32717ef7
+- id: mahfin-201407091656157705
+  why: 'its Calibri has a map that cannot be read: looking at it stopped the repair of the Sakal Marathi
+    (a bug caught on Dec 14, 2026)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Arial 3415
+  - Mangal 885
+  - Sakal Marathi 4245
+  pages: 12
+  sha256: f8483ccd19d13ccacb5c263b4902344f1c8bb339ae96d020409411e24191cc1b
+- id: mahfin-201608121056431705
+  why: 'fonts as ilovepdf writes them: Mangal (885 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: ilovepdf.com
+  fonts:
+  - Arial 3417
+  - Mangal 885
+  - Sakal Marathi 713
+  pages: 3
+  sha256: 77fd40a571bc6e02ccd8b4c35d64eff260845ce732298e814af65d10966735e5
+- id: mahfin-201803191643403805
+  why: 'fonts as Word 2013 writes them: Kokila (706 glyphs), Mangal (885 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Kokila 706
+  - Mangal 885
+  - Sakal Marathi 713
+  - Times New Roman 3416
+  pages: 2
+  sha256: 644a035a2a8602d47e18c19b503ffef26f00c2f09b6c96c197ca70e6c4f8f1b5
+- id: mahfin-201907151315449905
+  why: 'fonts as an unnamed program writes them: Mangal (885 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: 3-Heights(TM) PDF Toolbox API 4.10.26.5 (http://www.pdf-tools.com)
+  fonts:
+  - Mangal 885
+  - Sakal Marathi 713
+  - Times New Roman 4635
+  pages: 6
+  sha256: 57961f30601aa7c82c8ca1113cda718ec517d2d6c869644b28a53804a449e278
+- id: mahfin-201908211536240805
+  why: 'fonts as www writes them: SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: www.ilovepdf.com
+  fonts:
+  - Arial 4503
+  - Sakal Marathi 713
+  pages: 6
+  sha256: 825ede888e06a6f3d499ed4ba89c56c0ed1368b087adde4d0c8ba0ebfbee2ece
+- id: mahfin-202005291511413805
+  why: 'fonts as SAMBox writes them: Mangal (885 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: SAMBox 2.1.18
+  fonts:
+  - Mangal 885
+  - Sakal Marathi 713
+  - Times New Roman 3415
+  pages: 5
+  sha256: 277aacf8818d1b6edcfdb06a8d495f98c89c68c3b78ffc2917d5e82f64785b80
+- id: mahfin-202011101520243205
+  why: 'fonts as Word 2013 writes them: Mangal (885 glyphs), NirmalaUI (4595 glyphs), SakalMarathi (713
+    glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Arial Unicode MS 50377
+  - Mangal 885
+  - Nirmala UI 4595
+  - Sakal Marathi 713
+  - Times New Roman 4635
+  pages: 3
+  sha256: aa8a36a70a3effe1eae0e2ad7bf4983e366c5e657aed6d2be32bd23b8dc5212a
+- id: mahfin-202103171555509305
+  why: 'fonts as Word 2013 writes them: DVBWTTYogesh (218 glyphs), NirmalaUI (4923 glyphs), SakalMarathi
+    (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Arial Unicode MS 50377
+  - DVBW-TTYogesh 218
+  - Nirmala UI 4923
+  - Sakal Marathi 713
+  pages: 4
+  sha256: 271d57d6486d0f4adbed7a54b9bdbb93bbbf52300cc22c05390b9f9621c0843e
+- id: mahfin-202111081659369805
+  why: 'fonts as Word 2013 writes them: DVBWTTSurekh (218 glyphs), NirmalaUI (4923 glyphs), SakalMarathi
+    (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Arial Unicode MS 50377
+  - DVBW-TTSurekh 218
+  - Nirmala UI 4923
+  - Sakal Marathi 713
+  pages: 4
+  sha256: e1b2d969952cec38de1a85869f5ac829d75b9c37498366f3a074839692d31080
+- id: mahfin-202208111528201405
+  why: 'fonts as Word 2013 writes them: DVBWTTYogeshEN (217 glyphs), NirmalaUI (4658 glyphs), SakalMarathi
+    (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Arial Unicode MS 50377
+  - DVBW-TTYogeshEN 217
+  - Nirmala UI 4658
+  - Sakal Marathi 713
+  pages: 4
+  sha256: 8d324b6de77e7e925fdaece246f210d7c5b2e30494263ab359ee97be85661c7c
+- id: mahfin-202308091443085805
+  why: 'fonts as Word 2013 writes them: Kokila (723 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Kokila 723
+  - Sakal Marathi 713
+  - Times New Roman 4685
+  pages: 4
+  sha256: 4f95b76cb917a96f5cbfb86db0b9eab7ce9b98286dd1629391f893f38033b192
+- id: mahfin-202403211457051305
+  why: 'fonts as Word 2013 writes them: Mangal (886 glyphs), NirmalaUI (4923 glyphs), SakalMarathi (713
+    glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Mangal 886
+  - NirmalaUI 4923
+  - SakalMarathi 713
+  pages: 4
+  sha256: e54fe4b8085f1f7f3186210f9bdeed3af591d370142dec463975219458445bb0
+- id: mahfin-202409201312096305
+  why: 'fonts as Word 2010 writes them: DVOTYogeshMR (691 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2010
+  fonts:
+  - DVOT-YogeshMR 691
+  - Sakal Marathi 713
+  - Symbol 192
+  - Times New Roman 4685
+  pages: 8
+  sha256: 7a1b51cb8299c4958076fbac65d7673b1ec44190671c0065b22a7836dd785947
+- id: mahfin-202412271205415005
+  why: 'fonts as Word 2010 writes them: DVOTYogeshMR (691 glyphs), NirmalaUI (4923 glyphs), SakalMarathi
+    (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2010
+  fonts:
+  - Arial 4503
+  - DVOT-YogeshMR 691
+  - Nirmala UI 4923
+  - Sakal Marathi 713
+  pages: 4
+  sha256: 2a7febcbb525969d2244adbcb6a2a65a52636e6b53d98151acfcdfe2be07c86a
+- id: mahfin-202507101618093405
+  why: 'fonts as Word 2013 writes them: DVOTYogesh (688 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Arial Unicode MS 50377
+  - DVOT-Yogesh 688
+  - Sakal Marathi 713
+  pages: 9
+  sha256: 2bf14c7834f58a522c18c756e3d186546021e10e285ac219a19d6595f25fc7e4
+- id: mahfin-202507101621050605
+  why: 'fonts as Word 2013 writes them: MSGothic (22291 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - MS Gothic 22291
+  - Sakal Marathi 713
+  pages: 9
+  sha256: 0a56034e755476c6e9536072b6ce4669c4c14fc532d1f41b50f19042e8b2610b
+- id: mahforest2026-202609151503394040
+  why: 'fonts as Word 2013 writes them: DVBTTSurekhEN (224 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - DVB-TTSurekhEN 224
+  - Sakal Marathi 713
+  pages: 4
+  sha256: a7bc0762c4bcf93a40bb72ac552980173d01f7a8dc8cb018f82ca108d61804f2
+- id: mahforest2026-202609231747432140
+  why: 'fonts as Word 2013 writes them: Kokila (725 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Kokila 725
+  - Times New Roman 4731
+  pages: 4
+  sha256: c0ec00cd7fa081cbf89106ee604d90845697e5c2afa48ff0a7cce78db0202aa4
+- id: mahind2026-202609091322588752
+  why: 'fonts as Word 2013 writes them: DVOTSurekh (688 glyphs), DVOTSurekh (703 glyphs), DVOTSurekhMR
+    (692 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Arial Unicode MS 50377
+  - DVOT-Surekh 688
+  - DVOT-Surekh 703
+  - DVOT-SurekhMR 692
+  - Sakal Marathi 713
+  pages: 4
+  sha256: c2ddff835615db22158c1f5c044ca251367111d6f3594ff36e8d4c19a18a7c84
+- id: mahmed2026-202608211123001251
+  why: 'fonts as Microsoft writes them: Mangal (890 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word LTSC
+  fonts:
+  - Mangal 890
+  - SakalMarathi 713
+  - TimesNewRomanPSMT 4731
+  pages: 3
+  sha256: 7352f020cf4ccaea3a29140da483abe36918521f24500109cdb7018f1a7aa2bd
+- id: mahmed2026-202609161058500351
+  why: 'fonts as Microsoft writes them: F1 (713 glyphs), F2 (4728 glyphs), F3 (50377 glyphs), F4 (7042
+    glyphs), F5 (7614 glyphs), F6 (4547 glyphs)'
+  added: '2026-12-14'
+  producer: 'Microsoft: Print To PDF'
+  fonts:
+  - CIDFont+F1 713
+  - CIDFont+F2 4728
+  - CIDFont+F3 50377
+  - CIDFont+F4 7042
+  - CIDFont+F5 7614
+  - CIDFont+F6 4547
+  pages: 3
+  sha256: 81815e59fe0045bac1b28e47342554557c684f73d29ed83bbdca193469612cb9
+- id: mahmed2026-202609161347394151
+  why: 'fonts as Microsoft writes them: F1 (713 glyphs), F2 (4731 glyphs), F3 (4548 glyphs)'
+  added: '2026-12-14'
+  producer: 'Microsoft: Print To PDF'
+  fonts:
+  - CIDFont+F1 713
+  - CIDFont+F2 4731
+  - CIDFont+F3 4548
+  pages: 3
+  sha256: 350e0cf1b904b0cf4c3837b7ee4f2e94aa3919684c6ee87f403e632f104ea901
+- id: mahmed2026-202610291155105051
+  why: 'fonts as Word 2010 writes them: SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2010
+  fonts:
+  - Arial Unicode MS 50377
+  - Sakal Marathi 713
+  pages: 3
+  sha256: 2dcdf9063babe629ccb8406a607ffceb5d5aaff2c7d062f8a2a75cfab4bae958
+- id: mahmed2026-202610301205289151
+  why: 'fonts as Microsoft writes them: F1 (713 glyphs), F2 (4548 glyphs)'
+  added: '2026-12-14'
+  producer: 'Microsoft: Print To PDF'
+  fonts:
+  - CIDFont+F1 713
+  - CIDFont+F2 4548
+  pages: 2
+  sha256: e510c97da96a7e749a74301a3846f2ab97e64339bbfb01d8bc3f41a455fe9c1b
+- id: mahrev2026-202607311642580848
+  why: 'fonts as Word 2021 writes them: DVOTSurekhMR (692 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2021
+  fonts:
+  - DVOTSurekhMR 692
+  - SakalMarathi 713
+  pages: 3
+  sha256: 227da76137cc4930e35b95e14c710ceac39c16d3719e5453b626cacbb692c2a2
+- id: mahrev2026-202608111838323948
+  why: 'fonts as Word 2013 writes them: DVOTYogeshMR (691 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - DVOT-YogeshMR 691
+  - Sakal Marathi 713
+  pages: 2
+  sha256: e0dd1a07dd8c83bc1f02f370da6a04b59143f1aa408b6e42bcbb495360a188b4
+- id: mahrev2026-202609222016015048
+  why: 'fonts as Word 2013 writes them: Mangal (890 glyphs), NirmalaUI (5025 glyphs), SakalMarathi (713
+    glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - Mangal 890
+  - Nirmala UI 5025
+  - Sakal Marathi 713
+  pages: 4
+  sha256: 3e5fc282312fd97d0624c7c7a157083b62154e730ac769d6be291cfd71762203
+- id: mahsports2026-202608141751017242
+  why: 'fonts as Word 2013 writes them: F1 (713 glyphs), SakalMarathi (713 glyphs)'
+  added: '2026-12-14'
+  producer: Microsoft® Word 2013
+  fonts:
+  - CIDFont+F1 713
+  - Sakal Marathi 713
+  pages: 4
+  sha256: d718785af6915e266d3cf0817b105456087b8fb0a6eef771a33bd84a1032078e
+- id: mahtransport2026-202611271905283239
+  why: 'fonts as Pdftools writes them: DVOTSurekhMR (598 glyphs), SakalMarathi (4 glyphs)'
+  added: '2026-12-14'
+  producer: Pdftools SDK
+  fonts:
+  - DVOT-SurekhMR 598
+  - Sakal Marathi 4
+  pages: 7
+  sha256: 8551676c353a1e1135c875326550acf7b237342c5d701fc3490feb7a6ae29136

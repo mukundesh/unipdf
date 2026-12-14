@@ -202,7 +202,7 @@ across a split, and ActualText left unconverted.
 ## Tests
 
 ```sh
-uv run pytest                 # about 2.5 min; -m "not slow" skips the largest
+uv run pytest                 # about 3 min; -m "not slow" skips the largest
 tools/check_upstream.sh       # i2u/ is indic2unicode with imports rewritten only
 tools/check_upstream.sh --worktree   # ... against its uncommitted changes
 tools/sync_upstream.sh        # copy indic2unicode in again (working tree, or a commit)
@@ -213,13 +213,30 @@ The parity corpus (`tests/corpus/`, 24 PDFs) holds the reference text,
 run's text must equal it. Word boxes and attributes are checked against
 hand-labelled words in `tests/hand/`.
 
+### Changes must show
+
+Two more checks are there so that no change of a font's reading goes unseen:
+
+- **The snapshot set** (`tests/snapshots/`, 38 Maharashtra GRs, 166 pages): the
+  text unipdf read in them, right or wrong. A test fails when a word differs and
+  lists old -> new; take the new text with
+  `tools/snapshots.py accept ID --why "..."`, or mend the code. Each page is
+  `checked` (a person compared it with the page) or `not checked`: a recorded
+  text is not a right one. `tools/snapshots.py status` lists the pages with
+  signs of broken text. Add a PDF (`add`) for every bug mended and every font
+  version the set has none of (`missing` finds them).
+- **`tools/compare_versions.py --old TAG --out DIR FOLDER`**: what changes
+  between two versions over thousands of PDFs, with those to look at marked
+  CHECK. Run it before every release. A bug of December 14, 2026, which all
+  the tests passed, showed only there: it broke two PDFs in 7,194.
+
 ## Layout
 
 | Path | What |
 |---|---|
 | `docs/` | `USAGE.md`, the guide for code that calls unipdf |
 | `specs/` | REQUIREMENTS, IMPLEMENTATION_PLAN, SPIKES, JSON_SCHEMA |
-| `src/unipdf/i2u/` | indic2unicode at `ff7232f` (D-21, D-22), imports rewritten only (see `UPSTREAM`) |
+| `src/unipdf/i2u/` | indic2unicode at `87ee359` (D-21, D-22), imports rewritten only (see `UPSTREAM`) |
 | `src/unipdf/pipeline.py` | `unipdf.open()`: repair → glyphs → runs → rows → words |
 | `src/unipdf/model.py`, `issues.py` | Document / Page / Line / Word / Run / Glyph / Font, issues |
 | `src/unipdf/pdf/` | repair; glyph records (D-15, D-18); font records |
@@ -228,8 +245,8 @@ hand-labelled words in `tests/hand/`.
 | `src/unipdf/attributes.py` | bold/italic evidence |
 | `src/unipdf/cli.py`, `show.py` | command line, page overlays |
 | `src/unipdf/reference.py` | the reference pipeline, the parity oracle |
-| `tests/` | tests; `i2u/` indic2unicode's testdata, `corpus/` parity corpus, `hand/` hand labels |
-| `tools/` | corpus and golden builders, `check_upstream.sh` / `sync_upstream.sh`, `legacy_font_docs.py`, `compare_docint.py` (words against another pipeline's `doc.json`), `derive_glyph_table.py` (a glyph table for fix_tounicode from fonts that keep their GSUB), `retired/` old scripts |
+| `tests/` | tests; `i2u/` indic2unicode's testdata, `corpus/` parity corpus, `snapshots/` recorded text of real PDFs, `hand/` hand labels |
+| `tools/` | corpus and golden builders, `snapshots.py` (the snapshot set), `compare_versions.py` (two versions over many PDFs), `check_upstream.sh` / `sync_upstream.sh`, `legacy_font_docs.py`, `compare_docint.py` (words against another pipeline's `doc.json`), `derive_glyph_table.py` (a glyph table for fix_tounicode from fonts that keep their GSUB), `retired/` old scripts |
 | `spikes/m0/` | M0 spike scripts |
 
 ## License
