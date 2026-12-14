@@ -6,7 +6,7 @@ attributes. The text conversion is
 its imports rewritten only (`src/unipdf/i2u/`). Geometry comes from PyMuPDF
 glyphs.
 
-Status: **v0.2.3**. **Using it from code: [`docs/USAGE.md`](docs/USAGE.md)** -
+Status: **v0.2.4**. **Using it from code: [`docs/USAGE.md`](docs/USAGE.md)** -
 the API, the output, coordinates, recipes, errors, logging, a full JSON
 example. Every JSON field: [`specs/JSON_SCHEMA.md`](specs/JSON_SCHEMA.md).
 Requirements and plan in `specs/`.
@@ -23,7 +23,7 @@ uv run unipdf --help
 As a dependency of another project, pinned to a release tag:
 
 ```toml
-dependencies = ["unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.3"]
+dependencies = ["unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.4"]
 ```
 
 PyMuPDF is pinned to 1.28.2, the version the glyph join and boxes were

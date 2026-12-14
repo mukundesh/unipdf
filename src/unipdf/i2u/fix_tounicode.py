@@ -3620,6 +3620,11 @@ class ToUnicodeFixer:
             table = self.parse_cmap(doc, cmapxref)
         except (ValueError, IndexError):
             return False
+        # nor is a map right that hands out control characters: a producer
+        # that does not know the texts writes its own code numbers for them,
+        # and two codes of one glyph then differ without meaning anything
+        if any(ch < ' ' and ch not in '\t\n\r' for ustr in table.values() for ch in ustr):
+            return False
         gids  = doc.xref_stream(int(val.split()[0])) or b''
         texts = {}
         for code, ustr in table.items():

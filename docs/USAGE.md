@@ -25,13 +25,13 @@ Pin a release tag:
 
 ```toml
 # pyproject.toml
-dependencies = ["unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.3"]
+dependencies = ["unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.4"]
 ```
 
 ```sh
-uv add "unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.3"
+uv add "unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.4"
 # or
-pip install "unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.3"
+pip install "unipdf @ git+https://github.com/mukundesh/unipdf@v0.2.4"
 ```
 
 Python 3.12 or later. unipdf pins PyMuPDF to exactly 1.28.2: how glyphs and

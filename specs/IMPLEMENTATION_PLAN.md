@@ -314,6 +314,20 @@ for 3,517 of them; the same JSON for a sample of 249. Rechecked on 62e698e
 (FourCMRAbhishek): the same repaired PDF for 1,957 PDFs (mahmls-govdoc,
 mahagri-govdoc, mahmls2, indicGovBench, 1,500 of mahgetNewGRs).
 
+**v0.2.4 — Sakal Marathi's lost reph, and the fonts of Word 2021 and 365
+(indic2unicode cef6830).** Word 2010 and 2013 carry Sakal Marathi in a
+numbering of 4,245 glyphs whose map loses the reph; its glyphs now have a
+table. DVOT-Surekh and DVOT-Yogesh without the MR have one too, their digits
+latin. A map Word 2021 or 365 writes with a code for each use of a glyph is
+sound and left as it is. Compared with v0.2.3 on 12,397 Maharashtra GRs
+(`tools/compare_versions.py`): of 3,393 with a lost reph 2,889 better and 500
+the same; of 9,000 others 8,645 the same and 345 better; signs of broken text
+in the changed ones 107,138 -> 2,623. Of the 6 marked CHECK five read better
+and one was worse: a DVOT-SurekhMR whose map gives its own code numbers
+(U+0001, U+0002...) was taken for a Word 365 map and lost its converter.
+A map with control characters is no longer taken as sound; none of the 64
+sound fonts in 4,782 PDFs read since has any.
+
 
 1. `unipdf words` (TSV/JSON), `glyphs`, `json`, `fonts` (UP-CLI-1);
    stderr summary of missing conversions (UP-CLI-2); exit codes.

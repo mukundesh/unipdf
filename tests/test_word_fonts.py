@@ -79,8 +79,8 @@ end
 """
 
 
-def add_font_with_unreadable_map(doc):
-    """a Type0 font with a /CIDToGIDMap stream and the map above, on page 1"""
+def add_font(doc, cmap=UNREADABLE, gids=bytes(range(64)), name="Calibri"):
+    """a Type0 font with a /CIDToGIDMap stream and this map, on page 1"""
     def stream(data):
         xref = doc.get_new_xref()
         doc.update_object(xref, "<<>>")
@@ -88,11 +88,11 @@ def add_font_with_unreadable_map(doc):
         return xref
 
     child, font = doc.get_new_xref(), doc.get_new_xref()
-    doc.update_object(child, "<</Type/Font/Subtype/CIDFontType2/BaseFont/Calibri"
+    doc.update_object(child, f"<</Type/Font/Subtype/CIDFontType2/BaseFont/{name}"
                              "/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>"
-                             f"/CIDToGIDMap {stream(bytes(range(64)))} 0 R>>")
-    doc.update_object(font, "<</Type/Font/Subtype/Type0/BaseFont/Calibri/Encoding/Identity-H"
-                            f"/DescendantFonts[{child} 0 R]/ToUnicode {stream(UNREADABLE)} 0 R>>")
+                             f"/CIDToGIDMap {stream(gids)} 0 R>>")
+    doc.update_object(font, f"<</Type/Font/Subtype/Type0/BaseFont/{name}/Encoding/Identity-H"
+                            f"/DescendantFonts[{child} 0 R]/ToUnicode {stream(cmap)} 0 R>>")
     kind, res = doc.xref_get_key(doc[0].xref, "Resources")
     owner = int(res.split()[0]) if kind == "xref" else None
     kind, fonts = doc.xref_get_key(owner, "Font") if owner else \
@@ -109,7 +109,7 @@ def add_font_with_unreadable_map(doc):
 def test_an_unreadable_map_does_not_stop_the_repair():
     pdf = FIXTURES / "sakal4245_reph.pdf"
     doc = pymupdf.open(pdf)
-    font = add_font_with_unreadable_map(doc)
+    font = add_font(doc)
     assert font in {f[0] for f in doc[0].get_fonts(full=True)}
     fixer = ToUnicodeFixer()
     with pytest.raises(UnicodeDecodeError):
@@ -119,3 +119,20 @@ def test_an_unreadable_map_does_not_stop_the_repair():
     assert result.error is None
     assert result.repaired == repair(pymupdf.open(pdf)).repaired
     assert "Sakal Marathi" in result.repaired
+
+
+def test_a_map_of_its_own_code_numbers_is_not_sound():
+    # mahsanit 20120229113139239001: the map hands code 1 U+0001, code 2
+    # U+0002 and so on. Two codes of one glyph differ in it, as in a map of
+    # Word 365, but nothing it says is text
+    def cmap(*texts):
+        body = "\n".join(f"<{i:04X}> <{ord(t):04X}>" for i, t in enumerate(texts, 1))
+        return f"{len(texts)} beginbfchar\n{body}\nendbfchar\n".encode()
+
+    gids = bytes([0, 0, 0, 7, 0, 7, 0, 8])  # codes 1 and 2 are one glyph
+    for texts, sound in [(("\u0930", "\u0937", "\u0915"), True), (("\x01", "\x02", "\x03"), False)]:
+        doc = pymupdf.open(FIXTURES / "sakal4245_reph.pdf")
+        add_font(doc, cmap(*texts), gids, "DVOT-SurekhMR")
+        result = repair(doc)
+        assert result.error is None
+        assert ("DVOT-SurekhMR" in result.sound) is sound
