@@ -102,11 +102,13 @@ def read_reference(
     doc = pymupdf.open(path)
     try:
         repaired: dict[str, str] | None = None
+        sound: frozenset[str] = frozenset()
         if repair:
             fixer = ToUnicodeFixer()
             try:
                 fixer.fix_document(doc)
                 repaired = dict(fixer.fixed_font_names)
+                sound = frozenset(fixer.sound_font_names)
             except Exception as e:  # noqa: BLE001 - read_pdf.py goes on unrepaired
                 logger.warning("ToUnicode repair failed, continuing unrepaired: %s", e)
 
@@ -127,7 +129,7 @@ def read_reference(
                 for line in block["lines"]:
                     ref_line = RefLine()
                     for font, raw in font_runs(line):
-                        res = resolver.resolve(font, repaired)
+                        res = resolver.resolve(font, repaired, sound)
                         text, error = raw, None
                         if res.converter is not None:
                             try:

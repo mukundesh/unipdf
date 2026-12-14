@@ -2113,9 +2113,9 @@ SAKAL_MARATHI = dict(DVOT_SUREKH)
 # every subset of it the Konkan supplement and the agriculture department's
 # Word exports carry. Sakal Marathi is carried in a numbering of 4245 glyphs
 # as well, whose subsets keep their cmap, their post names and their GSUB and
-# so say what their glyphs are themselves; this table read into one of them
-# turns व्यय into ौंयय, glyph 538 being matra_au with the anusvar here and
-# something else there. The guard keeps it to the numbering it was read off
+# so say what most of their glyphs are themselves; this table read into one
+# of them turns व्यय into ौंयय, glyph 538 being matra_au with the anusvar here
+# and the half va there. That numbering has a table of its own, below
 SAKAL_MARATHI_GLYPH_COUNT = 713
 SAKAL_MARATHI.update({\
     # the half kha of संख्या, and the two conjuncts of याद्वारे and निश्चिती \
@@ -2141,6 +2141,21 @@ SAKAL_MARATHI.update({\
     # to a plain da rather than leave empty \
     467: 'दृ',                                                      \
 })
+
+# The Sakal Marathi of 4245 glyphs, which Word 2010 and 2013 carry in the
+# GRs of 2013 to 2016 and in some of 2026. The glyphs from the first conjunct
+# on are those of the 713 numbering in the same order, 335 further up: the
+# reph is 506 and not 171, the half ka 510 and not 175.
+#
+# These subsets keep their cmap and their GSUB, which spell every glyph but
+# the ones a shaper puts where the GSUB has no rule of one glyph for it: the
+# reph and the signs that carry one. The map hands the reph one letter
+# through a whole document, the one it was drawn beside first, so सर्व is
+# सवव in one document and सवण in the next. What the font says of a glyph
+# still comes first, see fix_font. Read against 375 documents of the finance
+# and the 2026 departments: 7,909 words with a lost reph before and 36 after
+SAKAL_MARATHI_4245 = {gid + 335: ustr for gid, ustr in SAKAL_MARATHI.items() \
+                      if 169 <= gid <= 600}
 
 # FourCMRAbhishek, the font of the Mumbai Suburban supplement of the gazette
 # and of the Maharashtra legislature's session reports. Every subset of it in
@@ -2680,9 +2695,18 @@ BROKEN_FONTS = {'Arial Unicode MS'  : ARIAL_UNICODE_MS,   \
                 # weights of each into the name here \
                 'DVOTSurekhMR'             : DVOT_SUREKH, \
                 'DVOTYogeshMR'             : DVOT_SUREKH, \
+                # the same faces without the MR, whose subsets number the
+                # glyphs of the table alike. Held to the two counts that
+                # were read: 688 and 703 \
+                'DVOTSurekh'               : GlyphNumberings({ \
+                    688 : DVOT_SUREKH, 703 : DVOT_SUREKH}), \
+                'DVOTYogesh'               : GlyphNumberings({ \
+                    688 : DVOT_SUREKH, 703 : DVOT_SUREKH}), \
                 # the fourth marathi of the same gazette, on the same glyph
                 # order as the two above - see SAKAL_MARATHI \
-                'SakalMarathi'             : SAKAL_MARATHI, \
+                'SakalMarathi'             : GlyphNumberings({ \
+                    SAKAL_MARATHI_GLYPH_COUNT : SAKAL_MARATHI,         \
+                    4245                      : SAKAL_MARATHI_4245}),  \
                 # the marathi of the Mumbai Suburban supplement and of the
                 # legislature's session reports. font_lookup_key folds the
                 # bold face into this key - see FOURCMR_ABHISHEK \
@@ -2739,7 +2763,6 @@ BROKEN_FONT_GLYPH_COUNTS = {'NudiUni01e'      : NUDI_UNI_GLYPH_COUNT,  \
                             'NudiUni01k'      : NUDI_UNI_GLYPH_COUNT,  \
                             'NudiUni02e'      : NUDI_UNI_GLYPH_COUNT,  \
                             'NudiUniAnanth05e': NUDI_UNI_GLYPH_COUNT, \
-                            'SakalMarathi'    : SAKAL_MARATHI_GLYPH_COUNT, \
                             'Kokila'          : KOKILA_GLYPH_COUNT, \
                             'FourCMRAbhishek' : FOURCMR_ABHISHEK_GLYPH_COUNT}
 
@@ -2803,6 +2826,8 @@ FONT_CONVERTERS = {'Arial Unicode MS'  : 'arialuni_glyphs',   \
                    # with one set of rules \
                    'DVOTSurekhMR'             : 'dvotsurekh', \
                    'DVOTYogeshMR'             : 'dvotsurekh', \
+                   'DVOTSurekh'               : 'dvotsurekh', \
+                   'DVOTYogesh'               : 'dvotsurekh', \
                    # nor is this one, for the same reason: an unrepaired
                    # SakalMarathi is only out of order too, its map handing
                    # the glyphs it cannot name a private use character
@@ -2983,6 +3008,10 @@ class ToUnicodeFixer:
         # text back to the font an extractor reports has to go by this
         # name rather than by the one in fixed_fonts
         self.fixed_font_names = {}
+        # the fonts of the last document, named as the pdf names them, whose
+        # map is sound and in the order of the text: see codes_by_use(). A
+        # caller must not put their text through a converter
+        self.sound_font_names = set()
         # the font program of a pdf font, read once per font
         self.fontcache   = {}
         # what the font program of a pdf font names its own glyphs, read
@@ -3550,15 +3579,52 @@ class ToUnicodeFixer:
         if encoding != 'Identity-H':
             return False
 
+        key, val = self.cid_to_gid(doc, xref)
+        return key == 'null' or \
+               (key == 'name' and val in ('/Identity', 'Identity'))
+
+    def cid_to_gid(self, doc, xref):
+        '''the /CIDToGIDMap of a Type0 font, as xref_get_key gives it. The
+           array of /DescendantFonts stands in the font itself or, as Word
+           2021 and Microsoft 365 write it, is an object of its own'''
         key, val = doc.xref_get_key(xref, 'DescendantFonts')
-        if key == 'array':
+        for _ in range(3):
             match = re.search(r'(\d+) 0 R', val)
-            if match:
-                key, val = doc.xref_get_key(int(match.group(1)), 'CIDToGIDMap')
-                if key not in ('null', 'name') or \
-                   (key == 'name' and val not in ('/Identity', 'Identity')):
-                    return False
-        return True
+            if not match:
+                break
+            child = int(match.group(1))
+            val   = doc.xref_object(child, compressed = True).strip()
+            if not val.startswith('['):
+                return doc.xref_get_key(child, 'CIDToGIDMap')
+        return 'null', 'null'
+
+    def codes_by_use(self, doc, xref, encoding):
+        '''whether the codes of a font stand for the uses of its glyphs and
+           not for the glyphs: one glyph has several codes, and the map hands
+           them different texts. Word 2021 and Microsoft 365 write a font
+           this way so that the text of every use is right and in the order
+           it is typed in, whatever order the glyphs are drawn in. There is
+           nothing to repair in such a map, and nothing to convert'''
+        if encoding != 'Identity-H':
+            return False
+        key, val = self.cid_to_gid(doc, xref)
+        cmapxref = self.get_cmap_xref(doc, xref)
+        if key != 'xref' or cmapxref == None:
+            return False
+        # this reads the map of every font and not only of the ones that are
+        # repaired, so a map that cannot be read says nothing about its own
+        # font and must not stop the repair of the others
+        try:
+            table = self.parse_cmap(doc, cmapxref)
+        except (ValueError, IndexError):
+            return False
+        gids  = doc.xref_stream(int(val.split()[0])) or b''
+        texts = {}
+        for code, ustr in table.items():
+            gid = int.from_bytes(gids[2 * code:2 * code + 2], 'big')
+            if gid and texts.setdefault(gid, ustr) != ustr:
+                return True
+        return False
 
     def has_map_holes(self, table):
         '''whether a ToUnicode map hands any of its glyphs no character at
@@ -4176,6 +4242,7 @@ class ToUnicodeFixer:
         num = 0
         self.fixed_fonts      = set()
         self.fixed_font_names = {}
+        self.sound_font_names = set()
         self.fontcache   = {}
         self.seedcache   = {}
         self.sigcache    = {}
@@ -4191,6 +4258,9 @@ class ToUnicodeFixer:
             fontname, encoding = fonts[xref]
             basefont   = self.base_font(fontname)
             glyphfixes = get_glyph_fixes(basefont)
+            if self.codes_by_use(doc, xref, encoding):
+                self.sound_font_names.add(self.base_font(pdfnames[xref]))
+                continue
             if glyphfixes == None:
                 continue
 

@@ -59,11 +59,13 @@ class Converters:
         font_map: Mapping[str, str] | None = None,
         programs: Mapping[str, list[FontProgram]] | None = None,
         legacy: str = SKIP,
+        sound: frozenset[str] = frozenset(),
     ):
         self.fontconv = FontConv()
         self.resolver = ConverterResolver(self.fontconv.converters, force=force,
                                           font_map=font_map, legacy=legacy)
         self.repaired = repaired
+        self.sound = sound
         self.programs = programs or {}
         self.resolutions: dict[str, Resolution] = {}
         self.records: dict[str, Font] = {}
@@ -72,7 +74,7 @@ class Converters:
     def resolve(self, font: str) -> Resolution:
         res = self.resolutions.get(font)
         if res is None:
-            res = self.resolutions[font] = self.resolver.resolve(font, self.repaired)
+            res = self.resolutions[font] = self.resolver.resolve(font, self.repaired, self.sound)
         return res
 
     def font(self, name: str) -> Font:

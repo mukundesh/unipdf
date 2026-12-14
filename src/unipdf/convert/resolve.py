@@ -26,7 +26,10 @@ name or None. The rules, in order:
    converter, `abhishek`, as it did before the font had a table.
 4. None: the text is passed through unchanged.
 
-Before these, a legacy 8-bit font (convert/legacy.py) gets no converter and
+Before these, a font the repair named in `sound_font_names` (one code per use
+of a glyph, as Word 2021 and 365 write it) gets no converter: its map gives
+the text as it was typed. And a legacy 8-bit font (convert/legacy.py) gets no
+converter and
 the rule `"legacy"`: its words are left out (D-19). `legacy="keep"` turns
 that off, for R's behaviour.
 
@@ -111,11 +114,14 @@ class ConverterResolver:
             if not is_glyphs_converter(name):
                 self.by_key.setdefault(font_lookup_key(name), name)
 
-    def resolve(self, fontname: str, repaired: Mapping[str, str] | None) -> Resolution:
+    def resolve(self, fontname: str, repaired: Mapping[str, str] | None,
+                sound: frozenset[str] = frozenset()) -> Resolution:
         """fontname: the font name a PyMuPDF span reports.
         repaired: ToUnicodeFixer.fixed_font_names of this document (the name
         the pdf carries, without subset prefix -> the name it was repaired as),
-        or None when repair was not run."""
+        or None when repair was not run.
+        sound: the names of this document's fonts whose map gives the text as
+        it was typed (ToUnicodeFixer.sound_font_names)."""
         name = strip_subset(fontname)
 
         if name in self.font_map:
@@ -129,6 +135,9 @@ class ConverterResolver:
             family = legacy_family(name)
             if family is not None:
                 return Resolution(None, RULE_LEGACY, family)
+
+        if name in sound:
+            return Resolution(None, RULE_NONE, SOUND_MAP)
 
         # 1. repaired in this document, matched by exact name only: a bold
         # that was not repaired must not inherit its regular's repair

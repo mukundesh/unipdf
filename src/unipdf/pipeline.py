@@ -108,9 +108,10 @@ def read_document(
         selected = range(doc.page_count) if pages is None else \
             [p for p in pages if 0 <= p < doc.page_count]
         programs = read_programs(doc, selected)  # before repair rewrites ToUnicode
-        repaired = repair_document(doc, issues).repaired if repair else None
+        rep = repair_document(doc, issues) if repair else None
+        repaired = rep.repaired if rep else None
         convs = Converters(repaired, force=force, font_map=font_map, programs=programs,
-                           legacy=legacy)
+                           legacy=legacy, sound=rep.sound if rep else frozenset())
 
         def read_glyphs(font: str, text: str) -> bool:
             """an ActualText group not to use (D-20)"""

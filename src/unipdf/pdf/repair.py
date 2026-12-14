@@ -20,6 +20,8 @@ class RepairResult:
     # repair was not run or failed
     repaired: dict[str, str] | None
     error: str | None = None
+    # fonts whose map gives the text as it was typed: no converter for them
+    sound: frozenset[str] = frozenset()
 
 
 def repair(doc: pymupdf.Document, issues: IssueBag | None = None) -> RepairResult:
@@ -32,4 +34,4 @@ def repair(doc: pymupdf.Document, issues: IssueBag | None = None) -> RepairResul
             issues.add(severity="warning", code=REPAIR_FAILED,
                        message=f"ToUnicode repair failed, continuing unrepaired: {error}")
         return RepairResult(None, error)
-    return RepairResult(dict(fixer.fixed_font_names))
+    return RepairResult(dict(fixer.fixed_font_names), sound=frozenset(fixer.sound_font_names))

@@ -1,7 +1,8 @@
-Absorbed from indic2unicode (Try/indic2unicode/indic2unicode), commit 77500e6
-("Listing fonts once for each /Resources in fix_document (speed)"). First
-absorbed at 2cf31cf, then da8994c (D-21), ff7232f (D-22) and 62e698e
-(FourCMRAbhishek).
+Absorbed from indic2unicode (Try/indic2unicode/indic2unicode), commit 87ee359
+("Reading the reph of the Sakal Marathi of 4245 glyphs, and DVOT-Surekh
+(marathi)"). First
+absorbed at 2cf31cf, then da8994c (D-21), ff7232f (D-22), 62e698e
+(FourCMRAbhishek) and 77500e6 (fonts listed once).
 
 Copied: fontconv.py __init__.py fonts/ langs/ LICENSE COPYING README BUGS,
 tools/fix_tounicode.py -> fix_tounicode.py.
