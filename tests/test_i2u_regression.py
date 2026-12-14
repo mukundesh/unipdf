@@ -16,6 +16,7 @@ DATA = Path(__file__).parent / "i2u"
 # the converters of Hindi and Marathi
 DEVANAGARI = {
     "abhishek", "abhishek_glyphs", "arialuni", "arialuni_glyphs", "aryan2", "chanakya", "dvotsurekh",
+    "dvotsurekh_glyphs",
     "mangal_glyphs", "nirmalaui", "nirmalaui_glyphs", "sakal", "surekh", "yogesh",
 }
 
@@ -36,7 +37,7 @@ def fontconv():
 
 def test_every_testdata_has_expected():
     assert FONTS == sorted(p.name for p in (DATA / "expected").iterdir())
-    assert len(FONTS) == 42
+    assert len(FONTS) == 43
 
 
 @pytest.mark.parametrize(

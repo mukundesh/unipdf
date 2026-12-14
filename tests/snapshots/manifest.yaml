@@ -49,6 +49,13 @@ pdfs:
   - Sakal Marathi 713
   pages: 5
   sha256: 454f7f293e3bfeccc5111a5205a2c57113ef3100ae0caf286946ee857e859513
+  changed:
+  - date: '2026-12-14'
+    pages:
+    - 2
+    - 5
+    why: 'DVOT-Surekh and DVOT-Yogesh without the MR draw Latin digits on the digit keys: the outlines
+      compared, December 14, 2026'
 - id: mahfin-20051111120815001
   why: 'fonts as Acrobat writes them: DVBTTSurekh (227 glyphs)'
   added: '2026-12-14'
@@ -249,6 +256,13 @@ pdfs:
   - Sakal Marathi 713
   pages: 9
   sha256: 2bf14c7834f58a522c18c756e3d186546021e10e285ac219a19d6595f25fc7e4
+  changed:
+  - date: '2026-12-14'
+    pages:
+    - 8
+    - 9
+    why: 'DVOT-Surekh and DVOT-Yogesh without the MR draw Latin digits on the digit keys: the outlines
+      compared, December 14, 2026'
 - id: mahfin-202507101621050605
   why: 'fonts as Word 2013 writes them: MSGothic (22291 glyphs), SakalMarathi (713 glyphs)'
   added: '2026-12-14'

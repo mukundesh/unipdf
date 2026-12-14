@@ -199,9 +199,9 @@ LPC
 
 === page 8: not checked
 नमुना-क
-FORM-२ (Deputation Employee)
-(As referred to in para no. १४.१५.१७ & २८ of Government Resolution, Finance Department, No. CPS १००७/१८/SER-४,dated ७ July, २००७)
-Schedule Showing Employee’s contribution and Employer's contribution towards Tier १ of the NPS.
+FORM-2 (Deputation Employee)
+(As referred to in para no. 14.15.17 & 28 of Government Resolution, Finance Department, No. CPS 1007/18/SER-4,dated 7 July, 2007)
+Schedule Showing Employee’s contribution and Employer's contribution towards Tier 1 of the NPS.
 For the Month of -----------
 Name of Office: ------------------------- Name of DDO/Code No.------------------- Department Code ----------
 -----------
@@ -235,20 +235,20 @@ Total
 Contrib
 ution
 From To
-१ २ ३ ४ ५ ६ ७ ८ ९ १० ११ १२
-Total Amount of Employee's Contribution - Head Of Account ८३४२- other Deposits, ११७-
-Government Employee's Defined Contribution Pension Scheme (०२)(०१)- Defined
+1 2 3 4 5 6 7 8 9 10 11 12
+Total Amount of Employee's Contribution - Head Of Account 8342- other Deposits, 117-
+Government Employee's Defined Contribution Pension Scheme (02)(01)- Defined
 Contribution Pension Scheme,
-State Government Employee's Contribution Tier-१ (८३४२ ५२१-२०१),
-All India Service – IAS Officer’s Contribution Tier-१ (८३४२ ५२२-१०१),
-All India Service – IPS Officer’s Contribution Tier-१ (८३४२ ५२४-१०१),
-All India Service – IFS Officer’s Contribution Tier-१ (८३४२ ५२६-८०१),
-३२-Contributions (१०%)
-१०% १४%
+State Government Employee's Contribution Tier-1 (8342 521-201),
+All India Service – IAS Officer’s Contribution Tier-1 (8342 522-101),
+All India Service – IPS Officer’s Contribution Tier-1 (8342 524-101),
+All India Service – IFS Officer’s Contribution Tier-1 (8342 526-801),
+32-Contributions (10%)
+10% 14%
 Add - Employer's contribution (not applicable in case of Government Employees)Head of
-Account ८३४२-Other Deposits, ११७-Government Employees Defined Contribution Pension
-scheme (०२)(०२)- Defined Contribution Pension Scheme, Government Employer's
-Contribution Tier-१(८३४२ ५१५-२०१), ३२-Contributions (१४%)
+Account 8342-Other Deposits, 117-Government Employees Defined Contribution Pension
+scheme (02)(02)- Defined Contribution Pension Scheme, Government Employer's
+Contribution Tier-1(8342 515-201), 32-Contributions (14%)
 Grand Total
 P.T.O.
 
@@ -266,11 +266,11 @@ Signature
 Name, &Designation of the Drawing and Disbursing
 Officer & Office Address
 For Use of Audit Officer:
-१: Certified that the name, amount of the individual's deduction and the total shown in column(१०&११) have
-been checked with reference to the bill, vide, paragraph २२४ of the Audit Manual
-२: Certified that the rate of pay as shown in column (५) has been verified with the amount actually drawn in the
+1: Certified that the name, amount of the individual's deduction and the total shown in column(10&11) have
+been checked with reference to the bill, vide, paragraph 224 of the Audit Manual
+2: Certified that the rate of pay as shown in column (5) has been verified with the amount actually drawn in the
 bill
-३: Certified that challan for Rs. is attached to this schedule
+3: Certified that challan for Rs. is attached to this schedule
 Signature
 (Name)
 Treasury Officer

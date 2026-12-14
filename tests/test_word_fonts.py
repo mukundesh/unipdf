@@ -35,6 +35,14 @@ def test_dvotsurekh_without_mr():
     assert not {"जजल्हयात", "स्थाजति"} & set(got)
 
 
+def test_dvotyogesh_without_mr_keeps_latin_digits():
+    # its digit keys draw 0-9, those of DVOT-YogeshMR ०-९
+    pdf = FIXTURES.parent / "snapshots" / "pdfs" / "mahfin-202507101618093405.pdf"
+    got = {w.text for w in unipdf.open(pdf).pages[7].words}
+    assert {"FORM-2", "14.15.17", "Tier-1"} <= got
+    assert not {"FORM-२", "१४.१५.१७", "Tier-१"} & got
+
+
 def test_a_table_for_each_numbering():
     tables = get_glyph_fixes("SakalMarathi")
     assert sorted(tables) == [713, 4245]

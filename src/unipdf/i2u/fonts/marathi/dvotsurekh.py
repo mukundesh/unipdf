@@ -304,3 +304,16 @@ class DVOTSurekh(BaseFont):
         # ply looks up the module of that object
         rules['__module__'] = self.__class__.__module__
         return lex.lex(object = types.SimpleNamespace(**rules))
+
+
+class DVOTSurekhLatinDigits(DVOTSurekh):
+    '''DVOT-Surekh and DVOT-Yogesh without the MR. The glyphs of the family
+       stand at the same ids in them, so everything above holds, but for the
+       digit keys: these faces draw the latin digits there and the devanagari
+       ones only at 158..167, where the map names them. The twenty outlines
+       of each were laid over those of latin and devanagari fonts: all that
+       are drawn at 19..28 are latin here, and devanagari in the MR faces and
+       in Sakal Marathi. So a "117-Defined Contribution" set in this font
+       stays as it is.'''
+
+    DIGITS = []

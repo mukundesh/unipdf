@@ -236,7 +236,7 @@ Two more checks are there so that no change of a font's reading goes unseen:
 |---|---|
 | `docs/` | `USAGE.md`, the guide for code that calls unipdf |
 | `specs/` | REQUIREMENTS, IMPLEMENTATION_PLAN, SPIKES, JSON_SCHEMA |
-| `src/unipdf/i2u/` | indic2unicode at `87ee359` (D-21, D-22), imports rewritten only (see `UPSTREAM`) |
+| `src/unipdf/i2u/` | indic2unicode at `65e51d9` (D-21, D-22), imports rewritten only (see `UPSTREAM`) |
 | `src/unipdf/pipeline.py` | `unipdf.open()`: repair → glyphs → runs → rows → words |
 | `src/unipdf/model.py`, `issues.py` | Document / Page / Line / Word / Run / Glyph / Font, issues |
 | `src/unipdf/pdf/` | repair; glyph records (D-15, D-18); font records |

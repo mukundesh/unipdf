@@ -43,6 +43,7 @@ class FontConv:
         yogeshObj    = yogesh.Yogesh()
         abhishekObj  = abhishek.Abhishek()
         dvotsurekhObj = dvotsurekh.DVOTSurekh()
+        dvotsurekhLatinObj = dvotsurekh.DVOTSurekhLatinDigits()
         sakalObj     = sakal.Sakal()
         priyaankaObj = priyaanka.Priyaanka()
         gautamiObj   = gautami.Gautami()
@@ -204,6 +205,10 @@ class FontConv:
             'DVOTYogeshMRNormal': dvotsurekhObj,
             'DVOTYogeshMRBold': dvotsurekhObj,
             'DVOTYogeshMRItalic': dvotsurekhObj,
+            # the faces without the MR draw latin digits. Only the text of a
+            # repaired pdf comes here: see FONT_CONVERTERS of
+            # tools/fix_tounicode.py
+            'dvotsurekh_glyphs': dvotsurekhLatinObj,
             # the fourth marathi of the same gazette, the one the tables of
             # the Konkan divisional supplement are set in. The same glyph
             # order as the DVOT family above and a map that is short in the
@@ -449,7 +454,7 @@ class FontConv:
                           'priyaanka', \
                           'gautami', \
                           'nats_glyphs', 'yogesh', 'abhishek', \
-                          'dvotsurekh', 'sakal', 'kalinga', 'shree', 'akruti', \
+                          'dvotsurekh', 'dvotsurekh_glyphs', 'sakal', 'kalinga', 'shree', 'akruti', \
                           'krishnauni', 'krishna', 'mani', 'kartika', \
                           'notoserif', 'asees', 'raavi', 'tmchanakya']
  

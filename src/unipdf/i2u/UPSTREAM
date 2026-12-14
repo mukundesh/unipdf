@@ -1,5 +1,5 @@
-Absorbed from indic2unicode (Try/indic2unicode/indic2unicode), commit 87ee359
-("Reading the reph of the Sakal Marathi of 4245 glyphs, and DVOT-Surekh
+Absorbed from indic2unicode (Try/indic2unicode/indic2unicode), commit 65e51d9
+("Latin digits stay latin in DVOT-Surekh and DVOT-Yogesh without the MR
 (marathi)"). First
 absorbed at 2cf31cf, then da8994c (D-21), ff7232f (D-22), 62e698e
 (FourCMRAbhishek) and 77500e6 (fonts listed once).

@@ -63,7 +63,7 @@ license to Food Business Operators)
 ३. अन्न व औषध प्रशासनाच्या उपरोक्त ०७ लोकसेवा महाराष्ट्र राज्य लोकसेवा हक्क आयोग यांनी दिलेल्या
 मान्यतेनुसार विभागाने अधिसुचित कराव्यात.
 ४. अन्न व औषध प्रशासनातील औषध विभागाच्या ०५ सेवा व्यावसायिक स्वरूपाच्या असल्यामुळे या सेवा
-'जीटूबी' (G२B) अंतर्गत अन्न व औषध प्रशासनाद्वारे विकसित करण्यात येणाऱ्या स्वयंचलित संगणक प्रणालीद्वारे
+'जीटूबी' (G2B) अंतर्गत अन्न व औषध प्रशासनाद्वारे विकसित करण्यात येणाऱ्या स्वयंचलित संगणक प्रणालीद्वारे
 (Automated Software Portal) प्रदान करण्यात येतील आणि सदर प्रणालीचा एपीआय (API - Application
 Programming Interface) 'मैत्री' (MAITRI) पोर्टलशी संलग्न करण्यात येईल.
 
@@ -148,43 +148,43 @@ GPR
 पूर्वी
 GPR
 नंतर
-१ Registration of
+1 Registration of
 Food Business
 Operators
-- - - - - - ४५ ७
-२ Issue of licence to
+- - - - - - 45 7
+2 Issue of licence to
 Food Business
 Operators
-- - - - - - ६० २१
-३ New License for
+- - - - - - 60 21
+3 New License for
 Retail Drug Store
-३१ १९ ०९ ०७ ०२ ०२ ३० ३०
-४ New License for
+31 19 09 07 02 02 30 30
+4 New License for
 wholesale Drug
 Store
-३३ २१ ०९ ०७ ०२ ०२ ३० ३०
-५
+33 21 09 07 02 02 30 30
+5
 New License for
 Drug
 manufacturing
-५९ ४३ १२ ११ ०३ ०३ ६० ६०
+59 43 12 11 03 03 60 60
 New Drug
 manufacturing
 Loan license
-५९ ४२ ०५ ०५ ०३ ०३ २० २०
+59 42 05 05 03 03 20 20
 New License for
 Drug
 manufacturing due
 to change in
 constitution
-१६ १३ ०५ ०३ ०३ ०३ ३० १५
-Test License ३९ २६ ०३ ०१ ०३ ०२ १५ ०७
-६ Certificates १५ १३ ०३ ०२ ०३ ०२ १५ ०७
-७
+16 13 05 03 03 03 30 15
+Test License 39 26 03 01 03 02 15 07
+6 Certificates 15 13 03 02 03 02 15 07
+7
 Post approval
 Changes
-२२ ११ ०२ ०२ ०२ ०२ १० ०७
-एकूण २७४ १८८ ४८ ३८ २४ २२ ३१५ २०४
+22 11 02 02 02 02 10 07
+एकूण 274 188 48 38 24 22 315 204
 (रामचंद्र धनावडे)
 सह सचिव, महाराष्ट्र शासन
 Digitally signed by RAMCHANDRA

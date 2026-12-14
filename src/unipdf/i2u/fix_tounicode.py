@@ -2826,8 +2826,10 @@ FONT_CONVERTERS = {'Arial Unicode MS'  : 'arialuni_glyphs',   \
                    # with one set of rules \
                    'DVOTSurekhMR'             : 'dvotsurekh', \
                    'DVOTYogeshMR'             : 'dvotsurekh', \
-                   'DVOTSurekh'               : 'dvotsurekh', \
-                   'DVOTYogesh'               : 'dvotsurekh', \
+                   # without the MR the digit keys draw latin digits, so
+                   # they have a pass of their own
+                   'DVOTSurekh'               : 'dvotsurekh_glyphs', \
+                   'DVOTYogesh'               : 'dvotsurekh_glyphs', \
                    # nor is this one, for the same reason: an unrepaired
                    # SakalMarathi is only out of order too, its map handing
                    # the glyphs it cannot name a private use character
